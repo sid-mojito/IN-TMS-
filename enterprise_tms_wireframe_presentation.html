@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise TMS — Architecture &amp; Interactive UX Wireframe</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    /* Subtle executive blueprint dot grid */
+    .blueprint-bg {
+      background-color: #f1f5f9;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    /* Matrix LED board glow styling */
+    .led-matrix {
+      background-color: #090d16;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 6px 6px;
+    }
+    .led-amber {
+      color: #fbbf24;
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.55);
+    }
+    .led-green {
+      color: #34d399;
+      text-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+    }
+    /* Boom barrier arm animation */
+    .barrier-arm {
+      transform-origin: left center;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .barrier-open {
+      transform: rotate(-72deg);
+    }
+    .barrier-closed {
+      transform: rotate(0deg);
+    }
+    /* Active architecture card */
+    .stage-card {
+      transition: all 0.2s ease;
+    }
+    .stage-card-active {
+      border-color: #4f46e5 !important;
+      background-color: #eef2ff !important;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+  </style>
+</head>
+<body class="blueprint-bg text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOP EXECUTIVE PRESENTATION NAVBAR                                     -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500 text-white flex items-center justify-center shadow-inner shrink-0">
+          <i data-lucide="truck" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Enterprise TMS Wireframe</h1>
+            <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Interactive PoC
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">
+            SAP BTP (CAP Node.js + HANA Cloud) &bull; Retool &bull; Indian Logistics &amp; Smart Yard
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Interactive Navigation Tabs -->
+      <nav class="flex flex-wrap items-center gap-2" aria-label="Presentation Views">
+        <button onclick="switchTab('tab-arch')" id="btn-tab-arch" class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white shadow">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>1. End-to-End Architecture</span>
+        </button>
+        <button onclick="switchTab('tab-retool')" id="btn-tab-retool" class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>2. Retool Control Tower</span>
+        </button>
+        <button onclick="switchTab('tab-yard')" id="btn-tab-yard" class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>3. Smart Yard &amp; Gate Ops</span>
+        </button>
+        <button onclick="switchTab('tab-mobile')" id="btn-tab-mobile" class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span>4. Zero-Login Mobile Links</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: END-TO-END ARCHITECTURE                                     -->
+    <!-- =================================================================== -->
+    <section id="tab-arch" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full mb-1">
+            System Blueprint
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">5-Stage Enterprise TMS Architecture</h2>
+          <p class="text-sm text-slate-600">Click any stage card to inspect its CAP entities, APIs, edge hardware, and In-House vs. 3rd-Party strategy.</p>
+        </div>
+        <span class="text-xs font-mono-tech text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-lg shadow-sm self-start sm:self-auto">
+          Click Stage 1–5 to Inspect
+        </span>
+      </div>
+
+      <!-- 5-Stage Horizontal Flow Diagram -->
+      <div class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+
+          <!-- Stage 1 -->
+          <div onclick="selectStage(1)" id="stage-card-1" class="stage-card stage-card-active cursor-pointer rounded-xl border-2 border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">Stage 1</span>
+                <i data-lucide="database" class="w-4 h-4 text-indigo-600"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-1">SAP ERP &amp; EWM</h3>
+              <p class="text-xs text-slate-600 mb-3">ECC / S/4HANA Outbound Deliveries &amp; Warehouse PGI Sync.</p>
+            </div>
+            <div class="space-y-1 pt-2 border-t border-slate-200 text-[11px] text-slate-600">
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>DELVRY03 / OData</div>
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Cloud Connector</div>
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>BTP Destinations &amp; PGI</div>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div onclick="selectStage(2)" id="stage-card-2" class="stage-card cursor-pointer rounded-xl border-2 border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">Stage 2</span>
+                <i data-lucide="cpu" class="w-4 h-4 text-slate-500"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-1">SAP BTP CAP Core</h3>
+              <p class="text-xs text-slate-600 mb-3">Modular Node.js CAP services on SAP HANA Cloud HDI.</p>
+            </div>
+            <div class="grid grid-cols-1 gap-1 pt-2 border-t border-slate-200 text-[10px] font-mono-tech text-slate-700">
+              <div class="bg-white border border-slate-200 rounded px-1.5 py-0.5">tms.master &bull; tms.orders</div>
+              <div class="bg-white border border-slate-200 rounded px-1.5 py-0.5">tms.yard &bull; tms.tracking</div>
+              <div class="bg-white border border-slate-200 rounded px-1.5 py-0.5">tms.finance (MIRO/SES)</div>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div onclick="selectStage(3)" id="stage-card-3" class="stage-card cursor-pointer rounded-xl border-2 border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">Stage 3</span>
+                <i data-lucide="radio" class="w-4 h-4 text-slate-500"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-1">Smart Yard &amp; Edge IoT</h3>
+              <p class="text-xs text-slate-600 mb-3">Automated gate access, anti-fraud weighbridge &amp; dock sync.</p>
+            </div>
+            <div class="space-y-1 pt-2 border-t border-slate-200 text-[11px] text-slate-600">
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>ANPR, FASTag RFID, Barrier</div>
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Weighbridge + IR Beams</div>
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Breathalyzer, Bays, LED</div>
+            </div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div onclick="selectStage(4)" id="stage-card-4" class="stage-card cursor-pointer rounded-xl border-2 border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">Stage 4</span>
+                <i data-lucide="globe" class="w-4 h-4 text-slate-500"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-1">Visibility &amp; Compliance</h3>
+              <p class="text-xs text-slate-600 mb-3">In-house tracking &amp; direct Indian regulatory connectors.</p>
+            </div>
+            <div class="space-y-1 pt-2 border-t border-slate-200 text-[11px] text-slate-600">
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Direct ULIP (Vahan/FASTag)</div>
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>OSRM Routing + MQTT GPS</div>
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>GSP E-Way + Meta WA</div>
+            </div>
+          </div>
+
+          <!-- Stage 5 -->
+          <div onclick="selectStage(5)" id="stage-card-5" class="stage-card cursor-pointer rounded-xl border-2 border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">Stage 5</span>
+                <i data-lucide="monitor-smartphone" class="w-4 h-4 text-slate-500"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-1">User Surfaces</h3>
+              <p class="text-xs text-slate-600 mb-3">Zero-friction role-based apps for internal &amp; external teams.</p>
+            </div>
+            <div class="space-y-1 pt-2 border-t border-slate-200 text-[11px] text-slate-600">
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>Retool Control Tower</div>
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>Gate &amp; Yard Tablet PWA</div>
+              <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>Zero-Login Mobile Links</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Subtle directional legend -->
+        <div class="hidden lg:flex items-center justify-between px-8 mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono-tech text-slate-400">
+          <span>VL01N / EWM Events &rarr;</span>
+          <span>OData v4 &amp; HANA HDI &rarr;</span>
+          <span>RS-232 / Relay / Sensors &rarr;</span>
+          <span>ULIP / OSRM / MQTT &rarr;</span>
+          <span>Live Role-Based UI</span>
+        </div>
+      </div>
+
+      <!-- Detailed Architecture Inspector Panel -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-800">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <div id="arch-badge" class="w-11 h-11 rounded-xl bg-indigo-600 text-white font-mono-tech font-bold text-base flex items-center justify-center shrink-0">01</div>
+            <div>
+              <h3 id="arch-title" class="text-lg font-bold text-white">Stage 1: SAP ERP (ECC / S/4HANA) &amp; EWM</h3>
+              <p id="arch-subtitle" class="text-xs text-slate-400">Enterprise System of Record &amp; Warehouse Execution Bridge</p>
+            </div>
+          </div>
+          <span id="arch-strategy-pill" class="self-start md:self-auto text-xs font-mono-tech px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            SAP Native Integration
+          </span>
+        </div>
+
+        <p id="arch-desc" class="text-sm text-slate-300 leading-relaxed my-4"></p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+            <div class="flex items-center gap-1.5 text-indigo-300 font-bold uppercase tracking-wider text-[11px] mb-2">
+              <i data-lucide="box" class="w-3.5 h-3.5"></i> Entities &amp; Components
+            </div>
+            <ul id="arch-entities" class="space-y-1.5 text-slate-300 list-disc list-inside"></ul>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+            <div class="flex items-center gap-1.5 text-emerald-300 font-bold uppercase tracking-wider text-[11px] mb-2">
+              <i data-lucide="webhook" class="w-3.5 h-3.5"></i> CAP Services &amp; APIs
+            </div>
+            <ul id="arch-apis" class="space-y-1.5 text-slate-300 list-disc list-inside"></ul>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+            <div class="flex items-center gap-1.5 text-amber-300 font-bold uppercase tracking-wider text-[11px] mb-2">
+              <i data-lucide="scale" class="w-3.5 h-3.5"></i> In-House vs. 3rd-Party Strategy
+            </div>
+            <p id="arch-strategy" class="text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: RETOOL CONTROL TOWER                                        -->
+    <!-- =================================================================== -->
+    <section id="tab-retool" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full mb-1">
+            Planner Control Tower
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Retool Control Tower Dashboard</h2>
+          <p class="text-sm text-slate-600">Test live weight-based Indian truck sizing (<strong>Auto-Allocate</strong>) and Spot Market fallback (<strong>Reject &rarr; Spot Bid</strong>).</p>
+        </div>
+        <button onclick="resetRetoolDemo()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 shadow-sm cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Orders
+        </button>
+      </div>
+
+      <!-- Browser Chrome Container -->
+      <div class="bg-white border border-slate-300 rounded-2xl shadow-md overflow-hidden">
+        <!-- Mock Retool Top Bar -->
+        <div class="bg-slate-900 text-slate-300 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="ml-2 text-xs font-mono-tech text-slate-200 bg-slate-800 border border-slate-700 px-2.5 py-0.5 rounded">
+              retool.internal/apps/tms-control-tower
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="retool-api-log" class="text-[11px] font-mono-tech text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded">
+              ● GET /odata/v4/allocation/Deliveries (200 OK)
+            </span>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-6">
+          <!-- Live KPI Counters -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-amber-800 uppercase tracking-wider">Pending</p>
+                <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+              </div>
+              <p id="kpi-pending" class="text-3xl font-extrabold text-slate-900 mt-1">3</p>
+              <p class="text-[11px] text-amber-700 mt-0.5">Awaiting Auto-Allocation</p>
+            </div>
+
+            <div class="rounded-xl border border-indigo-200 bg-indigo-50/70 p-4">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-indigo-800 uppercase tracking-wider">Allocated</p>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600"></i>
+              </div>
+              <p id="kpi-allocated" class="text-3xl font-extrabold text-slate-900 mt-1">1</p>
+              <p class="text-[11px] text-indigo-700 mt-0.5">Assigned to Contract Fleet</p>
+            </div>
+
+            <div class="rounded-xl border border-purple-200 bg-purple-50/70 p-4">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-purple-800 uppercase tracking-wider">Bidding (Spot)</p>
+                <i data-lucide="gavel" class="w-4 h-4 text-purple-600"></i>
+              </div>
+              <p id="kpi-bidding" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+              <p class="text-[11px] text-purple-700 mt-0.5">Live on WhatsApp Spot Link</p>
+            </div>
+
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-emerald-800 uppercase tracking-wider">In-Transit</p>
+                <i data-lucide="navigation" class="w-4 h-4 text-emerald-600"></i>
+              </div>
+              <p id="kpi-intransit" class="text-3xl font-extrabold text-slate-900 mt-1">14</p>
+              <p class="text-[11px] text-emerald-700 mt-0.5">Tracked via ULIP FASTag &amp; GPS</p>
+            </div>
+          </div>
+
+          <!-- Interactive Deliveries Table -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="table-2" class="w-4 h-4 text-indigo-600"></i>
+                <h3 class="text-sm font-bold text-slate-800">SAP Outbound Deliveries (Indent Allocation Engine)</h3>
+              </div>
+              <span class="text-[11px] font-mono-tech text-slate-500">
+                Brackets: &le;1T Ace | &le;5T 14Ft | &le;14T 20Ft | &gt;14T 32Ft Multi-Axle
+              </span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                    <th class="py-3 px-4 font-semibold">SAP Order</th>
+                    <th class="py-3 px-4 font-semibold">Ship-To Party</th>
+                    <th class="py-3 px-4 font-semibold">Gross Weight</th>
+                    <th class="py-3 px-4 font-semibold">Required Vehicle</th>
+                    <th class="py-3 px-4 font-semibold">Transporter</th>
+                    <th class="py-3 px-4 font-semibold">Status</th>
+                    <th class="py-3 px-4 font-semibold text-right">CAP Action</th>
+                  </tr>
+                </thead>
+                <tbody id="retool-table-body" class="divide-y divide-slate-200 bg-white">
+                  <!-- Rendered dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Interactive Corridor Status Cards -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-indigo-600"></i>
+                Active Regional Transit Corridors (Click to Inspect Telemetry)
+              </h3>
+              <span class="text-xs text-slate-500">Direct ULIP FASTag + In-House OSRM</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="corridor-cards-grid">
+              <!-- Rendered dynamically via JS -->
+            </div>
+
+            <!-- Selected Corridor Telemetry Strip -->
+            <div id="corridor-detail-bar" class="bg-slate-900 text-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: SMART YARD & GATE OPERATIONS (HEAVILY FEATURED)             -->
+    <!-- =================================================================== -->
+    <section id="tab-yard" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mb-1">
+            Plant Gate &amp; Edge IoT PWA
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Smart Yard &amp; Gate Operations</h2>
+          <p class="text-sm text-slate-600">Full hardware &amp; software integration simulation for truck <strong class="font-mono-tech text-slate-900">MH12AB1234</strong> (SAP-OD-9001 &bull; TATA Motors Pune &bull; 16,500 kg).</p>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button onclick="advanceYardMilestone()" id="btn-advance-milestone" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm transition cursor-pointer">
+            <span>Advance Milestone</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+          <button onclick="resetYardSimulation()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 shadow-sm cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Truck
+          </button>
+        </div>
+      </div>
+
+      <!-- TOP INTERACTIVE YARD MILESTONE STEPPER -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="font-mono-tech text-xs font-bold bg-slate-900 text-white px-2.5 py-1 rounded-md">MH12AB1234</span>
+            <span class="text-xs font-semibold text-slate-700">In-Plant TAT &amp; Detention State Machine</span>
+          </div>
+          <span id="yard-tat-badge" class="text-xs font-mono-tech text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-md">
+            Current Stage: Pre-Gate
+          </span>
+        </div>
+
+        <div id="yard-milestone-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- GATE & YARD TABLET PWA BEZEL -->
+      <div class="bg-slate-900 p-3 sm:p-4 rounded-[2rem] shadow-xl border-4 border-slate-800">
+        <div class="bg-slate-100 rounded-[1.4rem] overflow-hidden border border-slate-700/50">
+
+          <!-- Tablet App Header -->
+          <div class="bg-slate-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
+                <i data-lucide="tablet" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[10px] font-mono-tech uppercase tracking-wider text-slate-400">BTP Gate &amp; Yard Tablet PWA</p>
+                <h3 class="text-sm font-bold">Bhiwandi Plant Gate-1 &nbsp;&bull;&nbsp; Edge Controller Online</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-mono-tech">
+              <span class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">Driver: Ramesh K.</span>
+              <span class="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/30 text-emerald-300">● CAP Sync: Active</span>
+            </div>
+          </div>
+
+          <!-- 4 HARDWARE & INTEGRATION PANELS (2x2 Grid) -->
+          <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+            <!-- =========================================================== -->
+            <!-- PANEL A: AUTOMATED GATE & ACCESS CONTROL                    -->
+            <!-- =========================================================== -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs">A</span>
+                    <div>
+                      <h4 class="text-sm font-bold text-slate-900">Automated Gate &amp; Access Control</h4>
+                      <p class="text-[11px] text-slate-500">ANPR + FASTag RFID + ULIP + Breathalyzer &rarr; Boom Barrier</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4 Interactive Gate Check Controls -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+                  <!-- ANPR Scan -->
+                  <button onclick="toggleGateCheck('anpr')" id="btn-gate-anpr" class="text-left p-3 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50 transition cursor-pointer">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5"><i data-lucide="camera" class="w-3.5 h-3.5 text-indigo-600"></i> ANPR Plate Scan</span>
+                      <span id="status-anpr" class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">PENDING</span>
+                    </div>
+                    <p id="desc-anpr" class="text-[11px] text-slate-500">Click to scan license plate</p>
+                  </button>
+
+                  <!-- FASTag / UHF RFID -->
+                  <button onclick="toggleGateCheck('rfid')" id="btn-gate-rfid" class="text-left p-3 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50 transition cursor-pointer">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5"><i data-lucide="wifi" class="w-3.5 h-3.5 text-indigo-600"></i> FASTag / RFID</span>
+                      <span id="status-rfid" class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">PENDING</span>
+                    </div>
+                    <p id="desc-rfid" class="text-[11px] text-slate-500">Click to read windshield tag</p>
+                  </button>
+
+                  <!-- ULIP Compliance Check -->
+                  <button onclick="toggleGateCheck('ulip')" id="btn-gate-ulip" class="text-left p-3 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50 transition cursor-pointer">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5"><i data-lucide="file-check-2" class="w-3.5 h-3.5 text-indigo-600"></i> ULIP Compliance</span>
+                      <span id="status-ulip" class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">PENDING</span>
+                    </div>
+                    <p id="desc-ulip" class="text-[11px] text-slate-500">Vahan RC/Fitness &amp; Sarathi DL</p>
+                  </button>
+
+                  <!-- Driver Breathalyzer Toggle -->
+                  <button onclick="toggleBreathalyzer()" id="btn-gate-breath" class="text-left p-3 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50 transition cursor-pointer">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5"><i data-lucide="shield-alert" class="w-3.5 h-3.5 text-indigo-600"></i> Breathalyzer</span>
+                      <span id="status-breath" class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">PASS</span>
+                    </div>
+                    <p id="desc-breath" class="text-[11px] text-slate-500">0.00% BAC (Click to toggle Fail)</p>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Visual Boom Barrier Relay Indicator -->
+              <div id="boom-barrier-box" class="rounded-xl border-2 border-rose-200 bg-rose-50/70 p-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <!-- Animated SVG Boom Barrier -->
+                  <div class="w-16 h-12 bg-slate-900 rounded-lg relative flex items-end p-1.5 overflow-hidden shrink-0">
+                    <!-- Barrier Post -->
+                    <div class="w-2.5 h-6 bg-amber-400 rounded-t-sm z-10"></div>
+                    <!-- Moving Arm -->
+                    <div id="barrier-arm-el" class="barrier-arm barrier-closed absolute left-3 bottom-4 w-11 h-1.5 bg-gradient-to-r from-rose-500 via-white to-rose-500 rounded-r-full"></div>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-mono-tech uppercase tracking-wider text-slate-500">Boom Barrier Relay</p>
+                    <p id="barrier-status-text" class="text-sm font-extrabold text-rose-700">CLOSED — LOCKED</p>
+                    <p id="barrier-reason-text" class="text-[11px] text-rose-600">Complete ANPR, RFID, ULIP &amp; Breathalyzer Pass</p>
+                  </div>
+                </div>
+                <button onclick="passAllGateChecks()" class="px-2.5 py-1.5 text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-lg shrink-0 cursor-pointer">
+                  Run All
+                </button>
+              </div>
+            </div>
+
+            <!-- =========================================================== -->
+            <!-- PANEL B: UNMANNED WEIGHBRIDGE & ANTI-FRAUD                  -->
+            <!-- =========================================================== -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">B</span>
+                    <div>
+                      <h4 class="text-sm font-bold text-slate-900">Unmanned Weighbridge &amp; Anti-Fraud</h4>
+                      <p class="text-[11px] text-slate-500">IR Positioning Beams + RS-232 Auto-Read + Overhead CV</p>
+                    </div>
+                  </div>
+                  <!-- Live Weighbridge Traffic Light -->
+                  <div class="flex items-center gap-1.5 bg-slate-900 px-2.5 py-1.5 rounded-full border border-slate-700" title="Weighbridge Traffic Light">
+                    <span id="wb-light-red" class="w-3 h-3 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
+                    <span id="wb-light-green" class="w-3 h-3 rounded-full bg-slate-700"></span>
+                  </div>
+                </div>
+
+                <!-- IR Positioning Sensor Toggle -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                      <i data-lucide="scan-line" class="w-3.5 h-3.5 text-indigo-600"></i> IR Positioning Sensors
+                    </p>
+                    <p id="ir-sensor-desc" class="text-[11px] text-emerald-700 font-medium">All axles squared on weighbridge deck</p>
+                  </div>
+                  <button onclick="toggleIrSensors()" id="btn-ir-toggle" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200 transition cursor-pointer">
+                    Truck Aligned &#10003;
+                  </button>
+                </div>
+
+                <!-- Weight Readouts & RS-232 Capture -->
+                <div class="grid grid-cols-3 gap-2.5 mt-3 text-center">
+                  <div class="rounded-xl bg-slate-900 text-white p-2.5">
+                    <p class="text-[10px] font-mono-tech text-slate-400 uppercase">Tare (In)</p>
+                    <p id="wb-tare" class="text-sm font-mono-tech font-bold text-amber-300 mt-0.5">-- kg</p>
+                  </div>
+                  <div class="rounded-xl bg-slate-900 text-white p-2.5">
+                    <p class="text-[10px] font-mono-tech text-slate-400 uppercase">Gross (Out)</p>
+                    <p id="wb-gross" class="text-sm font-mono-tech font-bold text-amber-300 mt-0.5">-- kg</p>
+                  </div>
+                  <div class="rounded-xl bg-indigo-950 text-white p-2.5 border border-indigo-800">
+                    <p class="text-[10px] font-mono-tech text-indigo-300 uppercase">Net vs SAP</p>
+                    <p id="wb-net" class="text-sm font-mono-tech font-bold text-emerald-300 mt-0.5">-- kg</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Capture Action + Overhead Load-Verification Camera Snapshot -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
+                <div class="flex flex-col justify-between gap-2">
+                  <button onclick="captureRs232Weight()" id="btn-rs232-capture" class="w-full py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5">
+                    <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+                    <span id="rs232-btn-label">Capture Tare (RS-232)</span>
+                  </button>
+                  <p id="wb-variance-msg" class="text-[11px] text-slate-500 leading-snug">
+                    Target SAP Delivery Weight: <strong>16,500 kg</strong> (&plusmn;1% tolerance)
+                  </p>
+                </div>
+
+                <!-- Overhead Camera Snapshot Card -->
+                <div id="overhead-cam-card" class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-2.5 flex flex-col justify-between">
+                  <div class="flex items-center justify-between text-[10px] font-mono-tech text-slate-500 mb-1">
+                    <span class="flex items-center gap-1"><i data-lucide="video" class="w-3 h-3 text-slate-600"></i> OVERHEAD CAM-02</span>
+                    <span id="cam-timestamp">STANDBY</span>
+                  </div>
+                  <div id="cam-preview" class="h-14 rounded-lg bg-slate-200/80 flex items-center justify-center text-[11px] text-slate-500 font-medium">
+                    Awaiting weight lock...
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- =========================================================== -->
+            <!-- PANEL C: DOCK, WAREHOUSE & YARD TRAFFIC SYNC                -->
+            <!-- =========================================================== -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">C</span>
+                    <div>
+                      <h4 class="text-sm font-bold text-slate-900">Dock, Warehouse &amp; Yard Traffic Sync</h4>
+                      <p class="text-[11px] text-slate-500">Ultrasonic/CV Bay Grid + Cold Chain + SAP EWM PGI + Shunter</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4-Bay Occupancy Grid -->
+                <div class="mt-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">4-Bay Occupancy (Ultrasonic / CV)</span>
+                    <span class="text-[10px] font-mono-tech text-indigo-600">Click an Available Bay to Assign</span>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="bay-grid-container">
+                    <!-- Rendered dynamically via JS -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- SAP EWM PGI Sync & Yard Jockey Dispatch -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <!-- SAP EWM Sync Card -->
+                <div id="ewm-sync-card" class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex flex-col justify-between gap-2">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-slate-800">SAP EWM / WMS</span>
+                      <span id="ewm-status-badge" class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">LOADING</span>
+                    </div>
+                    <p id="ewm-status-desc" class="text-[11px] text-slate-500 mt-1">Weigh-Out locked until PGI posted.</p>
+                  </div>
+                  <button onclick="simulateEwmPgi()" id="btn-ewm-pgi" class="w-full py-1.5 px-2.5 bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold rounded-lg transition cursor-pointer">
+                    Simulate EWM Post Goods Issue (PGI)
+                  </button>
+                </div>
+
+                <!-- Yard Jockey / Shunter Dispatch Toggle -->
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex flex-col justify-between gap-2">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-slate-800">Yard Jockey / Shunter</span>
+                      <span id="shunter-badge" class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-bold">IDLE</span>
+                    </div>
+                    <p id="shunter-desc" class="text-[11px] text-slate-500 mt-1">Drop-and-hook trailer shuttle to dock.</p>
+                  </div>
+                  <button onclick="toggleYardJockey()" id="btn-shunter-toggle" class="w-full py-1.5 px-2.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-300 text-[11px] font-semibold rounded-lg transition cursor-pointer">
+                    Dispatch Shunter Tractor
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- =========================================================== -->
+            <!-- PANEL D: DIGITAL LED QUEUE & DRIVER CALL-IN                 -->
+            <!-- =========================================================== -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-800 flex items-center justify-center font-bold text-xs">D</span>
+                    <div>
+                      <h4 class="text-sm font-bold text-slate-900">Digital LED Queue &amp; Driver Call-In</h4>
+                      <p class="text-[11px] text-slate-500">Outdoor Matrix LED Board + Regional WhatsApp / IVR Voice</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Simulated Outdoor Dark Matrix LED Board -->
+                <div class="mt-4 led-matrix rounded-xl p-4 border-2 border-slate-800 shadow-inner">
+                  <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+                    <span class="text-[10px] font-mono-tech text-slate-400 uppercase tracking-widest">PLANT STAGING LOT — LED BOARD #01</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-center font-mono-tech">
+                    <div class="bg-black/50 border border-slate-800 rounded-lg p-2">
+                      <p class="text-[10px] text-slate-500">TOKEN NO.</p>
+                      <p id="led-token" class="text-lg sm:text-xl font-bold led-amber mt-0.5">T-042</p>
+                    </div>
+                    <div class="bg-black/50 border border-slate-800 rounded-lg p-2">
+                      <p class="text-[10px] text-slate-500">VEHICLE REG</p>
+                      <p id="led-truck" class="text-sm sm:text-base font-bold led-green mt-1">MH12AB1234</p>
+                    </div>
+                    <div class="bg-black/50 border border-slate-800 rounded-lg p-2">
+                      <p class="text-[10px] text-slate-500">ASSIGNED BAY</p>
+                      <p id="led-bay" class="text-lg sm:text-xl font-bold led-amber mt-0.5">BAY-02</p>
+                    </div>
+                  </div>
+                  <div class="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono-tech">
+                    <span id="led-ticker" class="led-green tracking-wide">&gt;&gt; PROCEED TO WEIGHBRIDGE / BAY-02 &lt;&lt;</span>
+                    <span class="text-slate-500">AUTO-SYNC</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Regional WhatsApp / IVR Call-In Trigger -->
+              <div class="space-y-2.5">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <select id="callin-lang" class="px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl text-slate-700 focus:outline-none focus:border-indigo-500">
+                    <option value="Marathi">Marathi (मराठी)</option>
+                    <option value="Hindi">Hindi (हिन्दी)</option>
+                    <option value="English">English</option>
+                  </select>
+                  <button onclick="sendDriverCallIn()" class="flex-1 py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                    <span>Send Regional WhatsApp / IVR Call-In</span>
+                  </button>
+                </div>
+                <div id="callin-log" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] leading-relaxed">
+                  <!-- Populated on click -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: ZERO-LOGIN MOBILE LINKS                                     -->
+    <!-- =================================================================== -->
+    <section id="tab-mobile" class="hidden space-y-6">
+      <div>
+        <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full mb-1">
+          Zero-App-Download UX
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">External Zero-Login Mobile Links</h2>
+        <p class="text-sm text-slate-600">Transporters and drivers never install an app or remember passwords—CAP sends short-lived JWT web links directly via WhatsApp &amp; SMS.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+
+        <!-- LEFT PHONE: Tokenized Spot Bidding Link -->
+        <div class="flex flex-col items-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-1.5">
+            <i data-lucide="gavel" class="w-3.5 h-3.5 text-indigo-600"></i> Spot Fleet Vendor — WhatsApp Bid Link
+          </span>
+          <div class="w-full max-w-[340px] bg-slate-900 p-3 rounded-[2.4rem] shadow-xl border-4 border-slate-800">
+            <div class="bg-white rounded-[1.8rem] overflow-hidden min-h-[560px] flex flex-col">
+              <!-- Phone Top Notch Bar -->
+              <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex items-center justify-between text-[10px] font-mono-tech text-slate-500">
+                <span>WhatsApp Link</span>
+                <span class="text-amber-600 font-bold">JWT: 15m TTL</span>
+              </div>
+
+              <!-- Header -->
+              <div class="bg-indigo-600 text-white px-4 py-4">
+                <p class="text-[10px] font-mono-tech uppercase tracking-wider text-indigo-200">Spot Market Indent #SB-901</p>
+                <h3 class="text-base font-bold mt-0.5">Submit All-Inclusive Quote</h3>
+              </div>
+
+              <!-- Body -->
+              <div class="p-4 space-y-3.5 flex-1 text-xs">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
+                  <div class="flex justify-between"><span class="text-slate-500">Corridor</span><span class="font-bold text-slate-900">Bhiwandi &rarr; Pune</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Vehicle Type</span><span class="font-bold text-slate-900">32Ft Multi-Axle</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Gross Weight</span><span class="font-bold text-slate-900">16,500 kg</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Reporting SLA</span><span class="font-semibold text-indigo-700">Today, 18:00 IST</span></div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Freight Bid Amount (INR &#8377;)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-2 text-slate-400 font-bold text-sm">&#8377;</span>
+                    <input type="number" id="mobile-bid-amount" value="18500" class="w-full pl-7 pr-3 py-2 border border-slate-300 rounded-lg text-sm font-bold text-slate-900 focus:outline-none focus:border-indigo-500" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Proposed Vehicle Number</label>
+                  <input type="text" id="mobile-bid-truck" value="MH14XY7789" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-mono-tech font-bold uppercase text-slate-900 focus:outline-none focus:border-indigo-500" />
+                </div>
+
+                <button onclick="submitMobileBid()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                  Submit Bid to CAP
+                </button>
+
+                <div id="mobile-bid-error" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px]"></div>
+
+                <div id="mobile-bid-confirm" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] leading-relaxed">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PHONE: Geofence-Triggered Driver / Consignee ePoD Link -->
+        <div class="flex flex-col items-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-1.5">
+            <i data-lucide="file-signature" class="w-3.5 h-3.5 text-emerald-600"></i> Driver / Consignee — Geofence ePoD Link
+          </span>
+          <div class="w-full max-w-[340px] bg-slate-900 p-3 rounded-[2.4rem] shadow-xl border-4 border-slate-800">
+            <div class="bg-white rounded-[1.8rem] overflow-hidden min-h-[560px] flex flex-col">
+              <!-- Phone Top Notch Bar -->
+              <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex items-center justify-between text-[10px] font-mono-tech text-slate-500">
+                <span>Geofence Triggered</span>
+                <span class="text-emerald-700 font-bold">Zero-Login</span>
+              </div>
+
+              <!-- Header -->
+              <div class="bg-emerald-600 text-white px-4 py-4">
+                <p class="text-[10px] font-mono-tech uppercase tracking-wider text-emerald-100">Electronic Proof of Delivery</p>
+                <h3 class="text-base font-bold mt-0.5">Order: SAP-OD-9001</h3>
+              </div>
+
+              <!-- Body -->
+              <div class="p-4 space-y-3.5 flex-1 text-xs">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+                  <div>
+                    <p class="text-[10px] uppercase text-slate-500 font-semibold">Consignee</p>
+                    <p class="font-bold text-slate-900 text-sm">TATA Motors Plant, Pune</p>
+                  </div>
+                  <span class="text-[10px] font-mono-tech bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">18.75°N</span>
+                </div>
+
+                <!-- Simulated Signed LR Photo Upload -->
+                <div onclick="uploadMobileLr()" id="mobile-lr-box" class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-xl p-4 text-center cursor-pointer bg-slate-50 transition">
+                  <div id="mobile-lr-placeholder">
+                    <i data-lucide="camera" class="w-6 h-6 text-slate-400 mx-auto mb-1"></i>
+                    <p class="font-semibold text-slate-700">Tap to Upload Signed LR Photo</p>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Auto-stamped with GPS &amp; BTP Object Store URL</p>
+                  </div>
+                  <div id="mobile-lr-preview" class="hidden text-left">
+                    <div class="flex items-center gap-3 bg-white border border-emerald-200 rounded-lg p-2.5">
+                      <div class="w-10 h-12 rounded bg-emerald-50 border border-emerald-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="file-check" class="w-5 h-5 text-emerald-600"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="font-bold text-emerald-800 truncate">LR_SAP9001_SIGNED.jpg</p>
+                        <p class="text-[10px] font-mono-tech text-slate-500">GPS: 18.7501, 73.8771</p>
+                        <p class="text-[10px] text-emerald-600 font-semibold">&#10003; Uploaded to Object Store</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Consignee 4-Digit Delivery OTP</label>
+                  <input type="text" id="mobile-epod-otp" value="4829" maxlength="4" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-center tracking-[0.55em] text-sm font-mono-tech font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+                </div>
+
+                <button onclick="confirmMobileEpod()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                  Confirm Delivery &amp; Trigger Settlement
+                </button>
+
+                <div id="mobile-epod-error" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px]"></div>
+
+                <div id="mobile-epod-confirm" class="hidden p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-[11px] leading-relaxed">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Executive Footer -->
+  <footer class="border-t border-slate-200 bg-white/90 py-3 px-4 text-center text-xs text-slate-500">
+    Enterprise TMS Interactive Wireframe &bull; SAP BTP (CAP + HANA Cloud) + Retool + Smart Yard Edge IoT + Direct ULIP / In-House OSRM
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE WIREFRAME LOGIC (PURE JS)                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. TOP TAB NAVIGATION
+    // =========================================================================
+    const TAB_IDS = ['tab-arch', 'tab-retool', 'tab-yard', 'tab-mobile'];
+
+    function switchTab(activeId) {
+      TAB_IDS.forEach(id => {
+        const sec = document.getElementById(id);
+        const btn = document.getElementById('btn-' + id);
+        if (id === activeId) {
+          sec.classList.remove('hidden');
+          btn.className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white shadow';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700';
+        }
+      });
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 2. VIEW 1: 5-STAGE ARCHITECTURE INSPECTOR
+    // =========================================================================
+    const ARCH_STAGES = {
+      1: {
+        badge: '01',
+        title: 'Stage 1: SAP ERP (ECC / S/4HANA) & EWM',
+        subtitle: 'Enterprise System of Record & Warehouse Execution Bridge',
+        pill: 'SAP Native Integration',
+        desc: 'Outbound deliveries created in VL01N are pushed securely to SAP BTP via SAP Cloud Connector (outbound TLS tunnel—no inbound firewall ports). SAP EWM synchronizes Dock-In picking tasks and Post Goods Issue (PGI) directly with Yard Gate-Out, while approved freight bills write back as SES (ML81N) / MIRO.',
+        entities: [
+          'Outbound Delivery (VL01N / DELVRY03 IDoc)',
+          'SAP EWM Warehouse Tasks & Goods Issue (PGI)',
+          'Service Entry Sheet (ML81N) & Freight Invoice (MIRO)'
+        ],
+        apis: [
+          'SAP Cloud Connector + BTP Destination Service',
+          'POST /odata/v4/orders/ingestSapDelivery',
+          'API_OUTBOUND_DELIVERY_SRV & EWM Event Mesh'
+        ],
+        strategy: '100% SAP-native side-by-side extension. Zero core ERP modifications—SAP Integration Suite / Cloud Connector bridges ECC or S/4HANA cleanly.'
+      },
+      2: {
+        badge: '02',
+        title: 'Stage 2: SAP BTP CAP Core (Node.js + HANA Cloud)',
+        subtitle: 'Modular 5-Domain Backend Engine & Persistence',
+        pill: '100% In-House Core',
+        desc: 'The central brain of the TMS built in SAP CAP (Node.js ES Modules) with SAP HANA Cloud HDI containers. It runs weight-based Indian truck sizing, Share of Business (SoB) allocation, spot bidding, yard TAT/detention math, and automated freight audit reconciliation.',
+        entities: [
+          'tms.master (Transporters, VehicleTypes, Routes)',
+          'tms.orders (Deliveries, Indents, SpotBids)',
+          'tms.yard, tms.tracking, tms.finance (GateLogs, ePoD, Invoices)'
+        ],
+        apis: [
+          'OData v4 Services (/allocation, /yard, /tracking)',
+          'XSUAA OAuth 2.0 Role Collections & JWT Links',
+          'SAP BTP Job Scheduling & Object Store (S3)'
+        ],
+        strategy: 'Built completely in-house on SAP BTP so your enterprise owns 100% of the allocation rules, rate cards, and logistics data without SaaS per-shipment fees.'
+      },
+      3: {
+        badge: '03',
+        title: 'Stage 3: Smart Yard & Edge IoT',
+        subtitle: 'Automated Plant Gate, Unmanned Weighbridge & Dock Sync',
+        pill: 'In-House Edge + Commodity Hardware',
+        desc: 'Eliminates manual gate registers and weight tampering. A lightweight local Edge PC/Agent connects ANPR cameras, FASTag UHF RFID readers, driver breathalyzers, IR weighbridge sensors, RS-232 indicators, ultrasonic bay sensors, and outdoor LED boards directly to CAP.',
+        entities: [
+          'ANPR Camera, FASTag RFID Reader & Boom Barrier Relay',
+          'Unmanned Weighbridge (RS-232 + IR Beams + Overhead CV)',
+          '4-Bay Ultrasonic/Reefer Sensors & Matrix LED Board'
+        ],
+        apis: [
+          'POST /odata/v4/yard/gateArrival (returns openBarrier)',
+          'POST /odata/v4/yard/recordWeight (IR beam validated)',
+          'POST /odata/v4/yard/assignBay & triggerCallIn'
+        ],
+        strategy: 'Commodity off-the-shelf industrial hardware controlled by an in-house Node.js/Python Edge Agent—zero expensive proprietary yard-management SaaS lock-in.'
+      },
+      4: {
+        badge: '04',
+        title: 'Stage 4: In-House Visibility & Compliance',
+        subtitle: 'Direct ULIP, Self-Hosted OSRM Routing & Thin Utilities',
+        pill: 'Hybrid: In-House First',
+        desc: 'Replaces costly third-party visibility aggregators (like Intugine) by integrating CAP directly with ULIP (Vahan, Sarathi, FASTag), hosting OSRM on OpenStreetMap for zero-fee highway routing, and ingesting GPS pings via an in-house MQTT broker / standardized webhook.',
+        entities: [
+          'Direct ULIP Adapter (Vahan RC, Sarathi DL, FASTag Tolls)',
+          'Self-Hosted OSRM Routing Engine + EMQX MQTT GPS',
+          'GSP E-Way Bill Part-B + Meta WhatsApp Cloud API'
+        ],
+        apis: [
+          'CAP Cron Polling for ULIP FASTag & E-Way Expiry',
+          'POST /telemetry (Standardized GPS Webhook / MQTT)',
+          'Meta Cloud API (WhatsApp) + TRAI DLT SMS Gateway'
+        ],
+        strategy: 'Build ULIP, OSRM, MQTT GPS & Meta WhatsApp in-house. Keep only legally mandated thin utilities: a GSP for E-Way Bills (below ₹500Cr turnover) and DLT SMS for OTPs.'
+      },
+      5: {
+        badge: '05',
+        title: 'Stage 5: Role-Based User Surfaces',
+        subtitle: 'Fit-for-Purpose UIs for Planners, Gate Staff & External Partners',
+        pill: 'Retool + BTP PWA + Web Links',
+        desc: 'Instead of one bloated portal, every persona gets an optimized interface: Logistics Planners use the Retool Control Tower, Gate & Weighbridge staff use a locked-down Android Tablet PWA, and external Spot Vendors/Drivers interact via zero-login mobile web links.',
+        entities: [
+          'Retool Control Tower (KPIs, Allocation, Corridor Alerts)',
+          'Gate & Yard Tablet PWA (Locked to XSUAA Yard Roles)',
+          'Zero-Login Tokenized Web Links (Spot Bid & ePoD)'
+        ],
+        apis: [
+          'Retool REST API -> CAP OData v4 (OAuth 2.0)',
+          'Short-Lived Signed JWT URLs (15m–24h TTL)',
+          'Browser Camera & Geolocation Capture for ePoD'
+        ],
+        strategy: 'Rapid UI iteration in Retool for internal ops; zero-friction mobile web links for Indian transporters and drivers to guarantee 100% adoption without app downloads.'
+      }
+    };
+
+    function selectStage(num) {
+      for (let i = 1; i <= 5; i++) {
+        const card = document.getElementById('stage-card-' + i);
+        if (i === num) card.classList.add('stage-card-active');
+        else card.classList.remove('stage-card-active');
+      }
+      const s = ARCH_STAGES[num];
+      document.getElementById('arch-badge').textContent = s.badge;
+      document.getElementById('arch-title').textContent = s.title;
+      document.getElementById('arch-subtitle').textContent = s.subtitle;
+      document.getElementById('arch-strategy-pill').textContent = s.pill;
+      document.getElementById('arch-desc').textContent = s.desc;
+      document.getElementById('arch-entities').innerHTML = s.entities.map(e => `<li>${e}</li>`).join('');
+      document.getElementById('arch-apis').innerHTML = s.apis.map(a => `<li class="font-mono-tech text-[11px]">${a}</li>`).join('');
+      document.getElementById('arch-strategy').textContent = s.strategy;
+    }
+
+    // =========================================================================
+    // 3. VIEW 2: RETOOL CONTROL TOWER (INTERACTIVE TABLE + CORRIDORS)
+    // =========================================================================
+    const INITIAL_ORDERS = [
+      { id: 'SAP-OD-9001', party: 'TATA Motors Pune', weightKg: 16500, vehicleCode: null, vehicleName: '—', vendor: null, status: 'Pending' },
+      { id: 'SAP-OD-9002', party: 'Maruti Suzuki NCR', weightKg: 4500, vehicleCode: 'MCV_14FT', vehicleName: '14Ft Eicher', vendor: 'VRL Logistics', status: 'Allocated' },
+      { id: 'SAP-OD-9003', party: 'Mahindra Chakan', weightKg: 12000, vehicleCode: null, vehicleName: '—', vendor: null, status: 'Pending' },
+      { id: 'SAP-OD-9004', party: 'Reliance Jamnagar', weightKg: 950, vehicleCode: null, vehicleName: '—', vendor: null, status: 'Pending' }
+    ];
+
+    let retoolOrders = JSON.parse(JSON.stringify(INITIAL_ORDERS));
+
+    const CORRIDORS = [
+      {
+        id: 'chakan',
+        route: 'Bhiwandi → Chakan',
+        activeTrips: 4,
+        status: 'On-Time',
+        alert: null,
+        lastPing: 'FASTag: Khalapur Toll Plaza (NH-48) — 12m ago',
+        tat: 'Avg TAT: 4h 20m (SLA 5h)'
+      },
+      {
+        id: 'sanand',
+        route: 'Bhiwandi → Sanand',
+        activeTrips: 3,
+        status: 'Halt Alert',
+        alert: 'Truck GJ01XX4412 stationary > 4h near Vadodara Bypass',
+        lastPing: 'GPS MQTT: 22.3072°N, 73.1812°E — 4h 18m halt',
+        tat: 'Avg TAT: 14h 10m (SLA 12h)'
+      },
+      {
+        id: 'bengaluru',
+        route: 'Bhiwandi → Bengaluru',
+        activeTrips: 5,
+        status: 'On-Time',
+        alert: null,
+        lastPing: 'FASTag: Tumakuru Toll (NH-48) — 25m ago',
+        tat: 'Avg TAT: 26h 40m (SLA 28h)'
+      },
+      {
+        id: 'ncr',
+        route: 'Bhiwandi → NCR',
+        activeTrips: 2,
+        status: 'E-Way Warn',
+        alert: 'E-Way Bill #3810924412 expiring in 2h 45m — GSP Auto-Extend queued',
+        lastPing: 'FASTag: Kishangarh Toll (NH-48) — 18m ago',
+        tat: 'Avg TAT: 38h 15m (SLA 40h)'
+      }
+    ];
+    let selectedCorridorId = 'sanand';
+
+    function calculateIndianVehicle(weightKg) {
+      if (weightKg <= 1000) return { code: 'LCV_ACE', name: 'Tata Ace' };
+      if (weightKg <= 5000) return { code: 'MCV_14FT', name: '14Ft Eicher' };
+      if (weightKg <= 14000) return { code: 'HCV_20FT_C', name: '20Ft Container' };
+      return { code: 'HCV_32FT_M', name: '32Ft Multi-Axle' };
+    }
+
+    function renderRetoolTable() {
+      const tbody = document.getElementById('retool-table-body');
+      const pending = retoolOrders.filter(o => o.status === 'Pending').length;
+      const allocated = retoolOrders.filter(o => o.status === 'Allocated').length;
+      const bidding = retoolOrders.filter(o => o.status === 'Bidding').length;
+      const inTransit = CORRIDORS.reduce((sum, c) => sum + c.activeTrips, 0);
+
+      document.getElementById('kpi-pending').textContent = pending;
+      document.getElementById('kpi-allocated').textContent = allocated;
+      document.getElementById('kpi-bidding').textContent = bidding;
+      document.getElementById('kpi-intransit').textContent = inTransit;
+
+      tbody.innerHTML = retoolOrders.map((o, idx) => {
+        let badge = 'bg-slate-100 text-slate-700 border-slate-200';
+        if (o.status === 'Pending') badge = 'bg-amber-50 text-amber-800 border-amber-200';
+        if (o.status === 'Allocated') badge = 'bg-indigo-50 text-indigo-800 border-indigo-200';
+        if (o.status === 'Bidding') badge = 'bg-purple-50 text-purple-800 border-purple-200';
+
+        let actionBtn = '';
+        if (o.status === 'Pending') {
+          actionBtn = `<button onclick="autoAllocateOrder(${idx})" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition cursor-pointer">Auto-Allocate</button>`;
+        } else if (o.status === 'Allocated') {
+          actionBtn = `<button onclick="rejectOrder(${idx})" class="px-3 py-1.5 bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 text-xs font-semibold rounded-lg transition cursor-pointer">Reject &rarr; Spot Bid</button>`;
+        } else {
+          actionBtn = `<span class="inline-flex items-center gap-1 text-[11px] font-mono-tech text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-lg">WhatsApp Spot Live</span>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-mono-tech font-bold text-slate-900">${o.id}</td>
+            <td class="py-3 px-4 font-medium text-slate-800">${o.party}</td>
+            <td class="py-3 px-4 font-mono-tech text-slate-700">${o.weightKg.toLocaleString('en-IN')} kg</td>
+            <td class="py-3 px-4">
+              ${o.vehicleCode
+                ? `<div class="font-mono-tech font-bold text-xs text-slate-900">${o.vehicleCode}</div><div class="text-[11px] text-slate-500">${o.vehicleName}</div>`
+                : `<span class="text-slate-400 text-xs">Unassigned</span>`
+              }
+            </td>
+            <td class="py-3 px-4">
+              ${o.vendor
+                ? `<span class="font-semibold text-slate-800">${o.vendor}</span><div class="text-[10px] text-indigo-600 font-mono-tech">Priority 1 (SoB)</div>`
+                : `<span class="text-slate-400 font-mono-tech text-xs">null</span>`
+              }
+            </td>
+            <td class="py-3 px-4">
+              <span class="inline-block px-2.5 py-0.5 text-[11px] font-bold rounded-full border ${badge}">${o.status}</span>
+            </td>
+            <td class="py-3 px-4 text-right">${actionBtn}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function autoAllocateOrder(idx) {
+      const order = retoolOrders[idx];
+      const veh = calculateIndianVehicle(order.weightKg);
+      order.vehicleCode = veh.code;
+      order.vehicleName = veh.name;
+      order.vendor = 'VRL Logistics';
+      order.status = 'Allocated';
+      document.getElementById('retool-api-log').textContent = `● POST /autoAllocate -> ${order.id} assigned ${veh.code} (${veh.name}) to VRL Logistics`;
+      renderRetoolTable();
+    }
+
+    function rejectOrder(idx) {
+      const order = retoolOrders[idx];
+      order.status = 'Bidding';
+      order.vendor = null;
+      document.getElementById('retool-api-log').textContent = `● POST /rejectAllocation -> ${order.id} flipped to Bidding (Vendor cleared)`;
+      renderRetoolTable();
+    }
+
+    function resetRetoolDemo() {
+      retoolOrders = JSON.parse(JSON.stringify(INITIAL_ORDERS));
+      document.getElementById('retool-api-log').textContent = '● GET /odata/v4/allocation/Deliveries (200 OK)';
+      renderRetoolTable();
+    }
+
+    function renderCorridors() {
+      const grid = document.getElementById('corridor-cards-grid');
+      grid.innerHTML = CORRIDORS.map(c => {
+        const isSelected = c.id === selectedCorridorId;
+        let pillClass = 'bg-emerald-100 text-emerald-800';
+        if (c.status === 'Halt Alert') pillClass = 'bg-rose-100 text-rose-800';
+        if (c.status === 'E-Way Warn') pillClass = 'bg-amber-100 text-amber-800';
+
+        return `
+          <div onclick="selectCorridor('${c.id}')" class="cursor-pointer rounded-xl border-2 p-3.5 transition ${isSelected ? 'border-indigo-500 bg-indigo-50/60 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold text-slate-900">${c.route}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${pillClass}">${c.status}</span>
+            </div>
+            <p class="text-xs text-slate-600"><strong>${c.activeTrips}</strong> Active Trucks</p>
+            <p class="text-[11px] text-slate-500 mt-1 truncate">${c.tat}</p>
+          </div>
+        `;
+      }).join('');
+
+      const active = CORRIDORS.find(c => c.id === selectedCorridorId);
+      document.getElementById('corridor-detail-bar').innerHTML = `
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-white">${active.route}</span>
+            <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-slate-800 text-indigo-300">${active.tat}</span>
+          </div>
+          <p class="text-slate-400 font-mono-tech text-[11px]">${active.lastPing}</p>
+        </div>
+        <div class="shrink-0">
+          ${active.alert
+            ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-200 font-semibold">${active.alert}</span>`
+            : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 font-semibold">&#10003; All ${active.activeTrips} trucks moving within SLA</span>`
+          }
+        </div>
+      `;
+    }
+
+    function selectCorridor(id) {
+      selectedCorridorId = id;
+      renderCorridors();
+    }
+
+    // =========================================================================
+    // 4. VIEW 3: SMART YARD & GATE OPERATIONS (ALL 4 PANELS + STEPPER)
+    // =========================================================================
+    const YARD_MILESTONES_INIT = [
+      { key: 'pregate', label: 'Pre-Gate', time: '09:50' },
+      { key: 'gatein', label: 'Gate-In', time: '' },
+      { key: 'weighin', label: 'Weigh-In', time: '' },
+      { key: 'dockin', label: 'Dock-In (EWM)', time: '' },
+      { key: 'weighout', label: 'Weigh-Out', time: '' },
+      { key: 'gateout', label: 'Gate-Out (EWB Part-B)', time: '' }
+    ];
+
+    let yardMilestones = JSON.parse(JSON.stringify(YARD_MILESTONES_INIT));
+    let currentMilestoneIdx = 0;
+
+    // Panel A State
+    let gateState = { anpr: false, rfid: false, ulip: false, breathPass: true };
+
+    // Panel B State
+    let wbState = { aligned: true, tareCaptured: false, grossCaptured: false };
+
+    // Panel C State
+    let baysState = [
+      { id: 'BAY-01', name: 'Bay 1', type: 'Standard', status: 'Occupied', truck: 'MH04DK8821' },
+      { id: 'BAY-02', name: 'Bay 2', type: 'Standard', status: 'Available', truck: null },
+      { id: 'BAY-03', name: 'Bay 3', type: 'Standard', status: 'Occupied', truck: 'GJ01XX4412' },
+      { id: 'BAY-04', name: 'Bay 4', type: 'Reefer (-18°C)', status: 'Available', truck: null, reeferTemp: '-18.4°C' }
+    ];
+    let assignedBayId = 'BAY-02';
+    let ewmPgiPosted = false;
+    let shunterDispatched = false;
+
+    function nowTimeStr() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function renderYardMilestones() {
+      const grid = document.getElementById('yard-milestone-grid');
+      grid.innerHTML = yardMilestones.map((m, i) => {
+        const isDone = i <= currentMilestoneIdx;
+        const isNext = i === currentMilestoneIdx + 1;
+        let cls = 'border-slate-200 bg-slate-50 text-slate-400';
+        let icon = `<span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 text-[10px] font-bold flex items-center justify-center">${i + 1}</span>`;
+        if (isDone) {
+          cls = 'border-emerald-300 bg-emerald-50 text-emerald-900';
+          icon = `<span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center">&#10003;</span>`;
+        } else if (isNext) {
+          cls = 'border-indigo-400 bg-indigo-50 text-indigo-900 ring-2 ring-indigo-200';
+          icon = `<span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">${i + 1}</span>`;
+        }
+        return `
+          <div class="border rounded-xl p-2.5 flex flex-col justify-between ${cls}">
+            <div class="flex items-center justify-between mb-1.5">
+              ${icon}
+              <span class="text-[10px] font-mono-tech">${isDone ? (m.time || 'Done') : (isNext ? 'NEXT' : '--:--')}</span>
+            </div>
+            <p class="text-xs font-bold leading-tight">${m.label}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('yard-tat-badge').textContent = `Current Stage: ${yardMilestones[currentMilestoneIdx].label}`;
+      const btn = document.getElementById('btn-advance-milestone');
+      if (currentMilestoneIdx >= yardMilestones.length - 1) {
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        btn.innerHTML = '<span>Dispatched (In-Transit)</span>';
+      } else {
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        btn.innerHTML = `<span>Advance: ${yardMilestones[currentMilestoneIdx + 1].label}</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>`;
+        lucide.createIcons();
+      }
+    }
+
+    function advanceYardMilestone() {
+      if (currentMilestoneIdx < yardMilestones.length - 1) {
+        currentMilestoneIdx++;
+        yardMilestones[currentMilestoneIdx].time = nowTimeStr();
+        renderYardMilestones();
+      }
+    }
+
+    // --- Panel A Logic ---
+    function updatePanelA() {
+      // ANPR
+      const sAnpr = document.getElementById('status-anpr');
+      const dAnpr = document.getElementById('desc-anpr');
+      const bAnpr = document.getElementById('btn-gate-anpr');
+      if (gateState.anpr) {
+        sAnpr.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold';
+        sAnpr.textContent = 'MATCHED';
+        dAnpr.textContent = 'MH12AB1234 -> SAP-OD-9001';
+        bAnpr.className = 'text-left p-3 rounded-xl border border-emerald-300 bg-emerald-50/70 transition cursor-pointer';
+      } else {
+        sAnpr.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-200 text-slate-600';
+        sAnpr.textContent = 'PENDING';
+        dAnpr.textContent = 'Click to scan license plate';
+        bAnpr.className = 'text-left p-3 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50 transition cursor-pointer';
+      }
+
+      // RFID
+      const sRfid = document.getElementById('status-rfid');
+      const dRfid = document.getElementById('desc-rfid');
+      const bRfid = document.getElementById('btn-gate-rfid');
+      if (gateState.rfid) {
+        sRfid.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold';
+        sRfid.textContent = 'READ';
+        dRfid.textContent = 'Tag: 34161FA82032... OK';
+        bRfid.className = 'text-left p-3 rounded-xl border border-emerald-300 bg-emerald-50/70 transition cursor-pointer';
+      } else {
+        sRfid.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-200 text-slate-600';
+        sRfid.textContent = 'PENDING';
+        dRfid.textContent = 'Click to read windshield tag';
+        bRfid.className = 'text-left p-3 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50 transition cursor-pointer';
+      }
+
+      // ULIP
+      const sUlip = document.getElementById('status-ulip');
+      const dUlip = document.getElementById('desc-ulip');
+      const bUlip = document.getElementById('btn-gate-ulip');
+      if (gateState.ulip) {
+        sUlip.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold';
+        sUlip.textContent = 'VERIFIED';
+        dUlip.textContent = 'Vahan RC Valid & Sarathi DL OK';
+        bUlip.className = 'text-left p-3 rounded-xl border border-emerald-300 bg-emerald-50/70 transition cursor-pointer';
+      } else {
+        sUlip.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-200 text-slate-600';
+        sUlip.textContent = 'PENDING';
+        dUlip.textContent = 'Vahan RC/Fitness & Sarathi DL';
+        bUlip.className = 'text-left p-3 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50 transition cursor-pointer';
+      }
+
+      // Breathalyzer
+      const sBreath = document.getElementById('status-breath');
+      const dBreath = document.getElementById('desc-breath');
+      const bBreath = document.getElementById('btn-gate-breath');
+      if (gateState.breathPass) {
+        sBreath.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold';
+        sBreath.textContent = 'PASS';
+        dBreath.textContent = '0.00% BAC (Click to toggle Fail)';
+        bBreath.className = 'text-left p-3 rounded-xl border border-emerald-300 bg-emerald-50/70 transition cursor-pointer';
+      } else {
+        sBreath.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold';
+        sBreath.textContent = 'FAIL';
+        dBreath.textContent = 'Alcohol Detected — Safety Lockout!';
+        bBreath.className = 'text-left p-3 rounded-xl border-2 border-rose-400 bg-rose-50 transition cursor-pointer';
+      }
+
+      // Boom Barrier Relay Evaluation
+      const allPassed = gateState.anpr && gateState.rfid && gateState.ulip && gateState.breathPass;
+      const box = document.getElementById('boom-barrier-box');
+      const arm = document.getElementById('barrier-arm-el');
+      const stText = document.getElementById('barrier-status-text');
+      const rsText = document.getElementById('barrier-reason-text');
+
+      if (allPassed) {
+        box.className = 'rounded-xl border-2 border-emerald-300 bg-emerald-50/80 p-3.5 flex items-center justify-between gap-4';
+        arm.classList.remove('barrier-closed');
+        arm.classList.add('barrier-open');
+        stText.className = 'text-sm font-extrabold text-emerald-800';
+        stText.textContent = 'OPEN — ACCESS GRANTED';
+        rsText.className = 'text-[11px] text-emerald-700';
+        rsText.textContent = 'CAP returned openBarrier: true (Gate-In logged)';
+        if (currentMilestoneIdx < 1) {
+          currentMilestoneIdx = 1;
+          yardMilestones[1].time = nowTimeStr();
+          renderYardMilestones();
+        }
+      } else {
+        box.className = 'rounded-xl border-2 border-rose-200 bg-rose-50/70 p-3.5 flex items-center justify-between gap-4';
+        arm.classList.remove('barrier-open');
+        arm.classList.add('barrier-closed');
+        stText.className = 'text-sm font-extrabold text-rose-700';
+        stText.textContent = 'CLOSED — LOCKED';
+        rsText.className = 'text-[11px] text-rose-600';
+        rsText.textContent = !gateState.breathPass
+          ? 'HARD STOP: Driver failed Breathalyzer safety check!'
+          : 'Complete ANPR, RFID, ULIP & Breathalyzer Pass';
+      }
+    }
+
+    function toggleGateCheck(key) {
+      gateState[key] = !gateState[key];
+      updatePanelA();
+    }
+
+    function toggleBreathalyzer() {
+      gateState.breathPass = !gateState.breathPass;
+      updatePanelA();
+    }
+
+    function passAllGateChecks() {
+      gateState = { anpr: true, rfid: true, ulip: true, breathPass: true };
+      updatePanelA();
+    }
+
+    // --- Panel B Logic ---
+    function updatePanelB() {
+      const irBtn = document.getElementById('btn-ir-toggle');
+      const irDesc = document.getElementById('ir-sensor-desc');
+      const capBtn = document.getElementById('btn-rs232-capture');
+      const redLight = document.getElementById('wb-light-red');
+      const greenLight = document.getElementById('wb-light-green');
+
+      if (wbState.aligned) {
+        irBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200 transition cursor-pointer';
+        irBtn.innerHTML = 'Truck Aligned &#10003;';
+        irDesc.className = 'text-[11px] text-emerald-700 font-medium';
+        irDesc.textContent = 'All axles squared on weighbridge deck';
+        capBtn.disabled = false;
+        capBtn.className = 'w-full py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5';
+      } else {
+        irBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white border border-rose-700 hover:bg-rose-700 transition cursor-pointer';
+        irBtn.innerHTML = 'Axle Off-Bridge Fraud Alert!';
+        irDesc.className = 'text-[11px] text-rose-700 font-bold';
+        irDesc.textContent = 'IR Beam Broken — RS-232 Weight Capture BLOCKED';
+        capBtn.disabled = true;
+        capBtn.className = 'w-full py-2.5 px-3 bg-slate-300 text-slate-500 text-xs font-semibold rounded-xl cursor-not-allowed flex items-center justify-center gap-1.5';
+      }
+
+      // Weight display & Traffic Light
+      document.getElementById('wb-tare').textContent = wbState.tareCaptured ? '8,200 kg' : '-- kg';
+      document.getElementById('wb-gross').textContent = wbState.grossCaptured ? '24,700 kg' : '-- kg';
+      document.getElementById('wb-net').textContent = wbState.grossCaptured ? '16,500 kg' : '-- kg';
+
+      const btnLabel = document.getElementById('rs232-btn-label');
+      const varMsg = document.getElementById('wb-variance-msg');
+
+      if (!wbState.tareCaptured) {
+        btnLabel.textContent = 'Capture Tare (RS-232)';
+        varMsg.innerHTML = 'Target SAP Delivery Weight: <strong>16,500 kg</strong> (&plusmn;1% tolerance)';
+      } else if (!wbState.grossCaptured) {
+        btnLabel.textContent = 'Capture Gross (RS-232)';
+        varMsg.innerHTML = '<span class="text-indigo-700 font-semibold">Tare locked (8,200 kg).</span> Capture Gross after loading.';
+      } else {
+        btnLabel.textContent = 'Weights Verified (Locked)';
+        varMsg.innerHTML = '<span class="text-emerald-700 font-bold">&#10003; Net 16,500 kg matches SAP (0.0% variance)</span>';
+      }
+
+      // Traffic light: Green when aligned AND at least one weight locked
+      if (wbState.aligned && wbState.tareCaptured) {
+        redLight.className = 'w-3 h-3 rounded-full bg-slate-700';
+        greenLight.className = 'w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+      } else {
+        redLight.className = 'w-3 h-3 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]';
+        greenLight.className = 'w-3 h-3 rounded-full bg-slate-700';
+      }
+    }
+
+    function toggleIrSensors() {
+      wbState.aligned = !wbState.aligned;
+      updatePanelB();
+    }
+
+    function captureRs232Weight() {
+      if (!wbState.aligned) return;
+      const ts = nowTimeStr();
+      if (!wbState.tareCaptured) {
+        wbState.tareCaptured = true;
+        document.getElementById('cam-timestamp').textContent = `SNAP ${ts}`;
+        document.getElementById('cam-preview').innerHTML = `
+          <div class="w-full h-full bg-slate-900 rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[10px] font-mono-tech text-emerald-300">
+            <span>EMPTY BED VERIFIED</span>
+            <span class="text-amber-300">TARE OK</span>
+          </div>`;
+        if (currentMilestoneIdx < 2) {
+          currentMilestoneIdx = 2;
+          yardMilestones[2].time = ts;
+          renderYardMilestones();
+        }
+      } else if (!wbState.grossCaptured) {
+        wbState.grossCaptured = true;
+        document.getElementById('cam-timestamp').textContent = `SNAP ${ts}`;
+        document.getElementById('cam-preview').innerHTML = `
+          <div class="w-full h-full bg-slate-900 rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[10px] font-mono-tech text-emerald-300">
+            <span>SEAL #SL-88412 OK</span>
+            <span class="text-emerald-400">GROSS OK</span>
+          </div>`;
+        if (currentMilestoneIdx < 4) {
+          currentMilestoneIdx = 4;
+          yardMilestones[4].time = ts;
+          renderYardMilestones();
+        }
+      }
+      updatePanelB();
+    }
+
+    // --- Panel C Logic ---
+    function renderBayGrid() {
+      const container = document.getElementById('bay-grid-container');
+      container.innerHTML = baysState.map(b => {
+        const isAssigned = b.id === assignedBayId;
+        const isOccupied = b.status === 'Occupied';
+        let cardCls = 'border-emerald-300 bg-emerald-50/70 hover:border-indigo-400 cursor-pointer';
+        let badgeCls = 'bg-emerald-100 text-emerald-800';
+        let statusLabel = 'Available';
+
+        if (isAssigned) {
+          cardCls = 'border-indigo-500 bg-indigo-50 ring-2 ring-indigo-200 cursor-pointer';
+          badgeCls = 'bg-indigo-600 text-white';
+          statusLabel = 'MH12AB1234';
+        } else if (isOccupied) {
+          cardCls = 'border-slate-200 bg-slate-100 opacity-75 cursor-not-allowed';
+          badgeCls = 'bg-slate-200 text-slate-600';
+          statusLabel = b.truck;
+        }
+
+        return `
+          <div onclick="assignBay('${b.id}')" class="border rounded-xl p-2.5 transition flex flex-col justify-between ${cardCls}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-900">${b.name}</span>
+              ${b.reeferTemp ? `<span class="text-[9px] font-mono-tech bg-cyan-100 text-cyan-800 px-1 rounded font-bold">${b.reeferTemp}</span>` : ''}
+            </div>
+            <p class="text-[10px] text-slate-500 mb-1.5">${b.type}</p>
+            <span class="inline-block text-center text-[10px] font-mono-tech font-bold px-1.5 py-0.5 rounded ${badgeCls}">${statusLabel}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('led-bay').textContent = assignedBayId;
+      document.getElementById('led-ticker').textContent = `>> PROCEED TO ${assignedBayId} FOR LOADING <<`;
+    }
+
+    function assignBay(bayId) {
+      const bay = baysState.find(b => b.id === bayId);
+      if (bay.status === 'Occupied') return;
+      assignedBayId = bayId;
+      renderBayGrid();
+      if (currentMilestoneIdx < 3) {
+        currentMilestoneIdx = 3;
+        yardMilestones[3].time = nowTimeStr();
+        renderYardMilestones();
+      }
+    }
+
+    function simulateEwmPgi() {
+      ewmPgiPosted = !ewmPgiPosted;
+      const badge = document.getElementById('ewm-status-badge');
+      const desc = document.getElementById('ewm-status-desc');
+      const btn = document.getElementById('btn-ewm-pgi');
+      if (ewmPgiPosted) {
+        badge.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold';
+        badge.textContent = 'PGI POSTED';
+        desc.textContent = 'Doc 49001822 synced. Weigh-Out unlocked!';
+        btn.textContent = 'PGI Synced ✓ (Click to Reset)';
+        btn.className = 'w-full py-1.5 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold rounded-lg transition cursor-pointer';
+      } else {
+        badge.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold';
+        badge.textContent = 'LOADING';
+        desc.textContent = 'Weigh-Out locked until PGI posted.';
+        btn.textContent = 'Simulate EWM Post Goods Issue (PGI)';
+        btn.className = 'w-full py-1.5 px-2.5 bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold rounded-lg transition cursor-pointer';
+      }
+    }
+
+    function toggleYardJockey() {
+      shunterDispatched = !shunterDispatched;
+      const badge = document.getElementById('shunter-badge');
+      const desc = document.getElementById('shunter-desc');
+      const btn = document.getElementById('btn-shunter-toggle');
+      if (shunterDispatched) {
+        badge.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold';
+        badge.textContent = 'EN ROUTE';
+        desc.textContent = `Shunter #02 moving trailer to ${assignedBayId}.`;
+        btn.textContent = 'Mark Shuttle Complete';
+      } else {
+        badge.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-bold';
+        badge.textContent = 'IDLE';
+        desc.textContent = 'Drop-and-hook trailer shuttle to dock.';
+        btn.textContent = 'Dispatch Shunter Tractor';
+      }
+    }
+
+    // --- Panel D Logic ---
+    function sendDriverCallIn() {
+      const lang = document.getElementById('callin-lang').value;
+      const log = document.getElementById('callin-log');
+      const messages = {
+        Marathi: `Meta WhatsApp + IVR (${lang}) sent to Ramesh K.: "टोकन T-042: कृपया गाडी MH12AB1234 ${assignedBayId} वर लावा."`,
+        Hindi: `Meta WhatsApp + IVR (${lang}) sent to Ramesh K.: "टोकन T-042: कृपया ट्रक MH12AB1234 को ${assignedBayId} पर लगाएं।"`,
+        English: `Meta WhatsApp + IVR (${lang}) sent to Ramesh K.: "Token T-042: Please move truck MH12AB1234 to ${assignedBayId}."`
+      };
+      log.innerHTML = `<strong>&#10003; Dispatched (${nowTimeStr()}):</strong> ${messages[lang]}`;
+      log.classList.remove('hidden');
+    }
+
+    function resetYardSimulation() {
+      yardMilestones = JSON.parse(JSON.stringify(YARD_MILESTONES_INIT));
+      currentMilestoneIdx = 0;
+      gateState = { anpr: false, rfid: false, ulip: false, breathPass: true };
+      wbState = { aligned: true, tareCaptured: false, grossCaptured: false };
+      assignedBayId = 'BAY-02';
+      ewmPgiPosted = false;
+      shunterDispatched = false;
+      document.getElementById('cam-timestamp').textContent = 'STANDBY';
+      document.getElementById('cam-preview').innerHTML = 'Awaiting weight lock...';
+      document.getElementById('callin-log').classList.add('hidden');
+      // Reset EWM & Shunter UI
+      simulateEwmPgi(); simulateEwmPgi(); // toggle back to clean false
+      ewmPgiPosted = false;
+      document.getElementById('ewm-status-badge').className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold';
+      document.getElementById('ewm-status-badge').textContent = 'LOADING';
+      document.getElementById('ewm-status-desc').textContent = 'Weigh-Out locked until PGI posted.';
+      document.getElementById('btn-ewm-pgi').textContent = 'Simulate EWM Post Goods Issue (PGI)';
+      document.getElementById('btn-ewm-pgi').className = 'w-full py-1.5 px-2.5 bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold rounded-lg transition cursor-pointer';
+      document.getElementById('shunter-badge').className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-bold';
+      document.getElementById('shunter-badge').textContent = 'IDLE';
+      document.getElementById('shunter-desc').textContent = 'Drop-and-hook trailer shuttle to dock.';
+      document.getElementById('btn-shunter-toggle').textContent = 'Dispatch Shunter Tractor';
+
+      renderYardMilestones();
+      updatePanelA();
+      updatePanelB();
+      renderBayGrid();
+    }
+
+    // =========================================================================
+    // 5. VIEW 4: ZERO-LOGIN MOBILE LINKS
+    // =========================================================================
+    let mobileLrUploaded = false;
+
+    function submitMobileBid() {
+      const amt = document.getElementById('mobile-bid-amount').value.trim();
+      const truck = document.getElementById('mobile-bid-truck').value.trim().toUpperCase();
+      const err = document.getElementById('mobile-bid-error');
+      const ok = document.getElementById('mobile-bid-confirm');
+
+      if (!amt || Number(amt) <= 0 || !truck) {
+        err.textContent = 'Please enter a valid INR bid amount and vehicle registration number.';
+        err.classList.remove('hidden');
+        ok.classList.add('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      ok.innerHTML = `<strong>&#10003; Bid Logged in CAP!</strong><br/>Quote: <strong>₹${Number(amt).toLocaleString('en-IN')}</strong> for truck <span class="font-mono-tech font-bold">${truck}</span>. You will receive an automated WhatsApp award message if selected.`;
+      ok.classList.remove('hidden');
+    }
+
+    function uploadMobileLr() {
+      mobileLrUploaded = true;
+      document.getElementById('mobile-lr-placeholder').classList.add('hidden');
+      document.getElementById('mobile-lr-preview').classList.remove('hidden');
+      document.getElementById('mobile-lr-box').className = 'border-2 border-emerald-400 rounded-xl p-2.5 cursor-pointer bg-emerald-50/40 transition';
+      document.getElementById('mobile-epod-error').classList.add('hidden');
+      lucide.createIcons();
+    }
+
+    function confirmMobileEpod() {
+      const otp = document.getElementById('mobile-epod-otp').value.trim();
+      const err = document.getElementById('mobile-epod-error');
+      const ok = document.getElementById('mobile-epod-confirm');
+
+      if (!mobileLrUploaded) {
+        err.textContent = 'Please tap the upload box to capture the signed LR photo first.';
+        err.classList.remove('hidden');
+        ok.classList.add('hidden');
+        return;
+      }
+      if (otp.length !== 4) {
+        err.textContent = 'Please enter the 4-digit Consignee OTP.';
+        err.classList.remove('hidden');
+        ok.classList.add('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      ok.innerHTML = `<strong>&#10003; Delivery Confirmed (OTP ${otp})!</strong><br/>Order <span class="font-mono-tech font-bold">SAP-OD-9001</span> flipped to <strong>Delivered</strong>. Freight reconciliation &amp; SAP MIRO/SES write-back queued.`;
+      ok.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      selectStage(1);
+      renderRetoolTable();
+      renderCorridors();
+      renderYardMilestones();
+      updatePanelA();
+      updatePanelB();
+      renderBayGrid();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
